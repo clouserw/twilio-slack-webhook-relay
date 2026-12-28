@@ -2,9 +2,6 @@ from flask import Flask, request, Response
 import json
 import os
 import requests
-from pygments import highlight
-from pygments.formatters.terminal256 import Terminal256Formatter
-from pygments.lexers import get_lexer_by_name
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -38,7 +35,7 @@ def relay_webhook():
 
     # Log the payload for debugging
     #print(f"Relaying webhook to: {TARGET_URL}")
-    #print(_highlight(json.dumps(payload, indent=4)))
+    #print(json.dumps(body_data, indent=4))
 
     # Send to target URL if configured
     if TARGET_URL:
@@ -56,14 +53,6 @@ def relay_webhook():
     else:
         print("No TARGET_URL configured. Webhook received but not relayed.")
         return "OK", 200
-
-
-def _highlight(json_data):
-    return highlight(
-        code=json_data,
-        lexer=get_lexer_by_name("json"),
-        formatter=Terminal256Formatter(style="solarized-dark"),
-    )
 
 
 if __name__ == '__main__':
